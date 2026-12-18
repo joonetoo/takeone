@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>TakeOne</title>
+    <meta name="theme-color" content="#EFEDE6" />
+    <script>
+      /* Um endereço só (Joel, 14/12/2026): no celular (tela de toque) abre a cara do celular, no Mac a do Mac,
+         igual ao Studio antigo. Quem decide a tela é o formato.js; aqui só o ícone e o manifesto de cada aparelho. */
+      globalThis.takeoneRaiz = "./";
+      (function () {
+        var toque = false;
+        try { toque = matchMedia("(pointer: coarse)").matches; } catch (x) {}
+        var cab = document.head;
+        var l = document.createElement("link"); l.rel = "manifest"; l.href = toque ? "./manifest-celular.json" : "./manifest-mac.json"; cab.appendChild(l);
+        var i = document.createElement("link"); i.rel = "icon"; i.type = "image/png"; i.href = "./brian-64.png"; cab.appendChild(i);
+        var a = document.createElement("link"); a.rel = "apple-touch-icon"; a.href = toque ? "./brian-apple.png" : "./brian-mac-512.png"; cab.appendChild(a);
+        /* tema (Claro / Escuro / Automático), o mesmo em todo o TakeOne: só aparência */
+        try {
+          var t = localStorage.getItem("takeone-tema") || "auto";
+          var e = t === "escuro" || (t === "auto" && matchMedia("(prefers-color-scheme: dark)").matches);
+          if (e) { document.documentElement.classList.add("escuro"); var m = document.querySelector("meta[name=theme-color]"); if (m) m.content = "#182726"; }
+        } catch (x) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..700&display=swap" rel="stylesheet" />
+    <script type="module" crossorigin src="./assets/main-DjWeF__4.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/colado-BdXLEdt7.js">
+    <link rel="modulepreload" crossorigin href="./assets/dados-CMIMWXkX.js">
+    <link rel="stylesheet" crossorigin href="./assets/main-B2kAe-xi.css">
+  </head>
+  <body>
+    <style>html,body{margin:0;background:#efede6}html.escuro,html.escuro body{background:#182726}.abrindo{display:flex;align-items:center;justify-content:center;height:100vh;height:100dvh}</style>
+    <div id="root"><div class="abrindo"><img src="./brian-marca.png" width="76" height="76" alt="Abrindo o TakeOne" style="border-radius:18px" /></div></div>
+  </body>
+</html>
