@@ -1,0 +1,16 @@
+{
+  "name": "TakeOne Mac",
+  "short_name": "TakeOne Mac",
+  "description": "Demandas, revisão e lançamentos, no Mac.",
+  "lang": "pt-BR",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#E8E0D0",
+  "theme_color": "#E8E0D0",
+  "icons": [
+    { "src": "brian-mac-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "brian-mac-1024.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any" }
+  ]
+}
